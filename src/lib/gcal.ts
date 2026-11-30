@@ -37,6 +37,8 @@ function getAuth(): GoogleAuth {
   auth ??= new GoogleAuth({
     credentials: JSON.parse(SERVICE_ACCOUNT_JSON),
     scopes: ['https://www.googleapis.com/auth/calendar'],
+    // Workers' native fetch handles compressed Google token responses.
+    clientOptions: { transporterOptions: { fetchImplementation: fetch } },
   })
   return auth
 }
