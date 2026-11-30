@@ -261,6 +261,16 @@ function LessonsPage() {
         {syncMsg && <span className="text-sm text-muted-foreground">{syncMsg}</span>}
       </div>
 
+      {/* Future Quarter Lessons */}
+      <section>
+        <h2 className="text-2xl font-bold mb-4">Future Quarter Lessons</h2>
+        {futureLessons.length === 0 ? (
+          <p className="text-muted-foreground">No lessons scheduled for future quarters.</p>
+        ) : (
+          <LessonsByCategory lessons={futureLessons} onLessonClick={goToLesson} />
+        )}
+      </section>
+
       {/* Lessons This Quarter */}
       <section>
         <h2 className="text-2xl font-bold mb-4">Lessons this Quarter</h2>
@@ -281,16 +291,6 @@ function LessonsPage() {
               </div>
             )}
           </div>
-        )}
-      </section>
-
-      {/* Future Quarter Lessons */}
-      <section>
-        <h2 className="text-2xl font-bold mb-4">Future Quarter Lessons</h2>
-        {futureLessons.length === 0 ? (
-          <p className="text-muted-foreground">No lessons scheduled for future quarters.</p>
-        ) : (
-          <LessonsByCategory lessons={futureLessons} onLessonClick={goToLesson} />
         )}
       </section>
 
