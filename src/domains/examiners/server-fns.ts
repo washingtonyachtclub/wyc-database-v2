@@ -9,7 +9,7 @@ import {
 } from '@/domains/examiners/queries'
 import { toExaminerRow } from '@/domains/examiners/schema'
 import { officers } from '@/db/schema'
-import { requirePrivilege } from '@/lib/auth/auth-middleware'
+import { requireAuth, requirePrivilege } from '@/lib/auth/auth-middleware'
 import { str } from '@/db/mapper-utils'
 
 export const getExaminerTable = createServerFn({ method: 'GET' })
@@ -17,9 +17,10 @@ export const getExaminerTable = createServerFn({ method: 'GET' })
     filters: input.filters,
   }))
   .handler(async ({ data }) => {
-    await requirePrivilege('db')
+    const { filters } = data
+    if (filters?.showInactive) await requirePrivilege('db')
+    else await requireAuth()
     try {
-      const { filters } = data
       const query = baseExaminerQuery().$dynamic()
       withExaminerFilters(query, filters)
       const rawRows = await query

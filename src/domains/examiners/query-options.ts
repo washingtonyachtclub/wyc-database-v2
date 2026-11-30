@@ -5,11 +5,13 @@ import { deactivateExaminer, getExaminerTable } from './server-fns'
 
 const EXAMINER_POSITION = 2240
 
-export const getExaminerQueryOptions = (filters?: ExaminerFilters) =>
-  queryOptions({
+export const getExaminerQueryOptions = (requested: ExaminerFilters, isAdmin: boolean) => {
+  const filters = { showInactive: isAdmin && requested.showInactive === true }
+  return queryOptions({
     queryKey: ['examiners', filters],
     queryFn: () => getExaminerTable({ data: { filters } }),
   })
+}
 
 export function useCreateExaminerMutation(opts: { onSuccess: () => void; onClose: () => void }) {
   const queryClient = useQueryClient()

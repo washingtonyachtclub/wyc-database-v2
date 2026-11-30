@@ -1,5 +1,4 @@
-import { MemberPhotoPreview } from '@/components/members/MemberPhotoPreview'
-import { MemberAvatar } from '@/components/members/MemberAvatar'
+import { MemberNameWithPhoto } from '@/components/members/MemberNameWithPhoto'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Link } from '@tanstack/react-router'
 import { createColumnHelper } from '@tanstack/react-table'
@@ -28,21 +27,7 @@ const wycIdColumn = columnHelper.accessor('wycNumber', {
 
 const nameColumn = columnHelper.accessor('memberName', {
   header: 'Name',
-  cell: ({ row: { original } }) => {
-    const photo = {
-      id: original.wycNumber,
-      name: original.memberName,
-      version: original.photoVersion,
-    }
-    return (
-      <span className="flex items-center gap-3">
-        <MemberPhotoPreview {...photo}>
-          <MemberAvatar {...photo} className="size-14 text-base" />
-        </MemberPhotoPreview>
-        {original.memberName}
-      </span>
-    )
-  },
+  cell: ({ row }) => <MemberNameWithPhoto {...row.original} />,
   enableSorting: false,
 })
 
