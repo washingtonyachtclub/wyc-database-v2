@@ -4,6 +4,8 @@ export const TBD_WYC_NUMBER = 1
 /** Ratings marked as "expires" expire after this many months */
 export const RATING_EXPIRY_MONTHS = 6
 
+export const EXAMINER_POSITION = 2240
+
 /**
  * Position type IDs shown on the Officers & Position Holders page.
  * Maps to pos_type._index values: 1=Officers, 2=Position Holders, 5=Fleet Captains.

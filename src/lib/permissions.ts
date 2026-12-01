@@ -37,7 +37,7 @@ export const routePermissions = {
   '/lesson-types': ['db'],
   '/quarters': ['db'],
   '/positions': ['db'],
-  '/ratings-examiners': ['db'],
+  '/ratings-examiners': [],
   '/membership-approvals': ['db'],
   '/discount-codes': ['db'],
   '/membership-stats': ['db'],

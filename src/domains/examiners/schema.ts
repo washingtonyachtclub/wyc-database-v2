@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { ExaminerQueryRow } from './queries'
-import { num, fullName } from '@/db/mapper-utils'
+import { num, str, fullName } from '@/db/mapper-utils'
 
 // --- Zod schemas ---
 
@@ -15,6 +15,7 @@ export type ExaminerInsertData = z.infer<typeof examinerInsertSchema>
 export type ExaminerTableRow = {
   officerIndex: number
   wycNumber: number
+  photoVersion: string
   memberName: string
   active: boolean
   skipperRatings: string
@@ -26,6 +27,7 @@ export function toExaminerRow(row: ExaminerQueryRow): Omit<ExaminerTableRow, 'sk
   return {
     officerIndex: row.officerIndex,
     wycNumber: num(row.wycNumber),
+    photoVersion: str(row.photoVersion),
     memberName: fullName(row.memberFirst, row.memberLast),
     active: row.active === 1,
   }
