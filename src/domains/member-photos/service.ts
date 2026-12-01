@@ -1,7 +1,7 @@
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, inArray, or } from 'drizzle-orm'
 import db from '@/db'
 import { memberPhoto, officers, positions } from '@/db/schema'
-import { OFFICER_PAGE_TYPES } from '@/db/constants'
+import { EXAMINER_POSITION, OFFICER_PAGE_TYPES } from '@/db/constants'
 import { cropPhoto, normalizePhoto } from './images'
 import { discardPhoto, readPhoto, writePhoto } from './storage'
 import type { PhotoCrop } from './photo'
@@ -22,8 +22,10 @@ export async function listedInDirectory(id: number) {
       and(
         eq(officers.member, id),
         eq(officers.active, 1),
-        eq(positions.active, 1),
-        inArray(positions.type, [3, ...OFFICER_PAGE_TYPES]),
+        or(
+          eq(positions.index, EXAMINER_POSITION),
+          and(eq(positions.active, 1), inArray(positions.type, [3, ...OFFICER_PAGE_TYPES])),
+        ),
       ),
     )
     .limit(1)

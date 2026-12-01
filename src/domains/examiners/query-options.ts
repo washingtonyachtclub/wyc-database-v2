@@ -2,8 +2,7 @@ import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query
 import type { ExaminerFilters } from '@/domains/examiners/queries'
 import { createOfficer } from '@/domains/officers/server-fns'
 import { deactivateExaminer, getExaminerTable } from './server-fns'
-
-const EXAMINER_POSITION = 2240
+import { EXAMINER_POSITION } from '@/db/constants'
 
 export const getExaminerQueryOptions = (requested: ExaminerFilters, isAdmin: boolean) => {
   const filters = { showInactive: isAdmin && requested.showInactive === true }

@@ -1,3 +1,4 @@
+import { EXAMINER_POSITION } from '@/db/constants'
 import { inIdList } from '@/db/query-helpers'
 import { and, eq, gte } from 'drizzle-orm'
 import type { SQLiteSelect } from 'drizzle-orm/sqlite-core'
@@ -32,7 +33,7 @@ export function withExaminerFilters<T extends SQLiteSelect>(
   qb: T,
   filters: ExaminerFilters | undefined,
 ) {
-  const conditions = [eq(positions.index, 2240)]
+  const conditions = [eq(positions.index, EXAMINER_POSITION)]
 
   if (!filters?.showInactive) {
     conditions.push(eq(officers.active, 1))
