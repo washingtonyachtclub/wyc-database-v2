@@ -25,7 +25,7 @@ export const getChiefsTable = createServerFn({ method: 'GET' }).handler(async ()
       {
         photoVersion: string
         memberName: string
-        outToSea: boolean
+        membershipActive: boolean
         roles: { officerIndex: number; positionId: number; positionName: string }[]
       }
     >()
@@ -43,18 +43,18 @@ export const getChiefsTable = createServerFn({ method: 'GET' }).handler(async ()
         grouped.set(row.wycNumber, {
           photoVersion: row.photoVersion,
           memberName: row.memberName,
-          outToSea: row.outToSea,
+          membershipActive: row.membershipActive,
           roles: [role],
         })
       }
     }
 
     const allChiefs: ChiefTableRow[] = Array.from(grouped.entries())
-      .map(([wycNumber, { memberName, photoVersion, outToSea, roles }]) => ({
+      .map(([wycNumber, { memberName, photoVersion, membershipActive, roles }]) => ({
         wycNumber,
         memberName,
         photoVersion,
-        outToSea,
+        membershipActive,
         chiefRoles: roles.map((r) => ({
           officerIndex: r.officerIndex,
           positionId: r.positionId,

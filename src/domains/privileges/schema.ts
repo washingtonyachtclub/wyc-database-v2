@@ -1,3 +1,4 @@
+import { isMembershipActive } from '@/db/membership-utils'
 import { z } from 'zod'
 import type { PrivilegeQueryRow } from './queries'
 import { num, str, fullName } from '@/db/mapper-utils'
@@ -21,7 +22,7 @@ export type PrivilegeRole = {
 export type PrivilegeTableRow = {
   wycNumber: number
   memberName: string
-  outToSea: boolean
+  membershipActive: boolean
   roles: PrivilegeRole[]
 }
 
@@ -34,6 +35,6 @@ export function toPrivilegeRow(row: PrivilegeQueryRow) {
     memberName: fullName(row.memberFirst, row.memberLast),
     positionId: num(row.positionId),
     positionName: str(row.positionName),
-    outToSea: (row.outToSea ?? 0) !== 0,
+    membershipActive: isMembershipActive(num(row.expireQtrIndex), row.currentQuarter),
   }
 }

@@ -1,7 +1,7 @@
-import { and, eq } from 'drizzle-orm'
+import { and, eq, gte } from 'drizzle-orm'
 import type { SQLiteSelect } from 'drizzle-orm/sqlite-core'
 import db from '@/db/index'
-import { officers, positions, quarters, wycDatabase } from '@/db/schema'
+import { lessonQuarter, officers, positions, quarters, wycDatabase } from '@/db/schema'
 
 export const honorarySelectFields = {
   officerIndex: officers.index,
@@ -10,7 +10,6 @@ export const honorarySelectFields = {
   memberLast: wycDatabase.last,
   expireQtrIndex: wycDatabase.expireQtrIndex,
   expireQtrSchoolText: quarters.school,
-  outToSea: wycDatabase.outToSea,
 }
 
 export type HonoraryQueryRow = Awaited<ReturnType<typeof baseHonoraryQuery>>[number]
@@ -19,13 +18,14 @@ export function baseHonoraryQuery() {
   return db
     .select(honorarySelectFields)
     .from(officers)
+    .innerJoin(lessonQuarter, eq(lessonQuarter.index, 1))
     .leftJoin(wycDatabase, eq(officers.member, wycDatabase.wycNumber))
     .leftJoin(positions, eq(officers.position, positions.index))
     .leftJoin(quarters, eq(quarters.index, wycDatabase.expireQtrIndex))
 }
 
 export type HonoraryFilters = {
-  showOutToSea?: boolean
+  showInactiveMembers?: boolean
 }
 
 export function withHonoraryFilters<T extends SQLiteSelect>(
@@ -34,8 +34,8 @@ export function withHonoraryFilters<T extends SQLiteSelect>(
 ) {
   const conditions = [eq(positions.index, 1030), eq(officers.active, 1)]
 
-  if (!filters?.showOutToSea) {
-    conditions.push(eq(wycDatabase.outToSea, 0))
+  if (!filters?.showInactiveMembers) {
+    conditions.push(gte(wycDatabase.expireQtrIndex, lessonQuarter.quarter))
   }
 
   qb.where(and(...conditions))

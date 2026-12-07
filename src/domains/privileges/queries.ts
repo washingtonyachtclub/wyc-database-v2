@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm'
 import type { SQLiteSelect } from 'drizzle-orm/sqlite-core'
 import db from '@/db/index'
-import { officers, positions, posType, wycDatabase } from '@/db/schema'
+import { lessonQuarter, officers, positions, posType, wycDatabase } from '@/db/schema'
 
 export const privilegeSelectFields = {
   index: officers.index,
@@ -10,7 +10,8 @@ export const privilegeSelectFields = {
   memberLast: wycDatabase.last,
   positionId: positions.index,
   positionName: positions.name,
-  outToSea: wycDatabase.outToSea,
+  expireQtrIndex: wycDatabase.expireQtrIndex,
+  currentQuarter: lessonQuarter.quarter,
   active: officers.active,
 }
 
@@ -20,6 +21,7 @@ export function basePrivilegesQuery() {
   return db
     .select(privilegeSelectFields)
     .from(officers)
+    .innerJoin(lessonQuarter, eq(lessonQuarter.index, 1))
     .leftJoin(wycDatabase, eq(officers.member, wycDatabase.wycNumber))
     .leftJoin(positions, eq(officers.position, positions.index))
     .leftJoin(posType, eq(positions.type, posType.index))

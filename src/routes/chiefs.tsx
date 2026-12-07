@@ -35,7 +35,7 @@ const ALL = '__all__'
 
 const chiefSearchSchema = z.object({
   chiefType: z.number().optional(),
-  showOutToSea: z.boolean().catch(false),
+  showInactiveMembers: z.boolean().catch(false),
 })
 
 export const Route = createFileRoute('/chiefs')({
@@ -59,7 +59,7 @@ type DeleteTarget = {
 
 function ChiefsPage() {
   const navigate = useNavigate({ from: '/chiefs' })
-  const { chiefType, showOutToSea } = Route.useSearch()
+  const { chiefType, showInactiveMembers } = Route.useSearch()
   const { isAdmin } = Route.useRouteContext()
 
   const { data: chiefTypes = [] } = useQuery(getChiefTypesQueryOptions())
@@ -67,14 +67,14 @@ function ChiefsPage() {
 
   const filtered = useMemo(() => {
     let result = allChiefs
-    if (!showOutToSea) {
-      result = result.filter((c) => !c.outToSea)
+    if (!showInactiveMembers) {
+      result = result.filter((c) => c.membershipActive)
     }
     if (chiefType !== undefined) {
       result = result.filter((c) => c.chiefRoles.some((r) => r.positionId === chiefType))
     }
     return result
-  }, [allChiefs, showOutToSea, chiefType])
+  }, [allChiefs, showInactiveMembers, chiefType])
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null)
@@ -95,7 +95,7 @@ function ChiefsPage() {
     meta: tableMeta,
   })
 
-  const hasFilters = chiefType !== undefined || showOutToSea
+  const hasFilters = chiefType !== undefined || showInactiveMembers
 
   const activeClass = 'bg-primary/10 border-primary'
   const inactiveClass = 'bg-background border-border'
@@ -144,20 +144,20 @@ function ChiefsPage() {
 
           <div className="flex items-center gap-2 pb-1">
             <Checkbox
-              id="show-out-to-sea"
-              checked={showOutToSea}
+              id="show-inactive-members"
+              checked={showInactiveMembers}
               onCheckedChange={(checked) =>
                 navigate({
                   search: (prev) => ({
                     ...prev,
-                    showOutToSea: checked === true,
+                    showInactiveMembers: checked === true,
                   }),
                   replace: true,
                   resetScroll: false,
                 })
               }
             />
-            <Label htmlFor="show-out-to-sea">Show Out to Sea</Label>
+            <Label htmlFor="show-inactive-members">Show inactive members</Label>
           </div>
 
           {hasFilters && (
@@ -168,7 +168,7 @@ function ChiefsPage() {
                   search: (prev) => ({
                     ...prev,
                     chiefType: undefined,
-                    showOutToSea: false,
+                    showInactiveMembers: false,
                   }),
                   replace: true,
                   resetScroll: false,

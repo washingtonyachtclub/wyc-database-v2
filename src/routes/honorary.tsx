@@ -29,7 +29,7 @@ import { useState } from 'react'
 import { z } from 'zod'
 
 const honorarySearchSchema = z.object({
-  showOutToSea: z.boolean().catch(false),
+  showInactiveMembers: z.boolean().catch(false),
 })
 
 export const Route = createFileRoute('/honorary')({
@@ -37,8 +37,8 @@ export const Route = createFileRoute('/honorary')({
   beforeLoad: ({ context }) => {
     requirePrivilegeForRoute(context, '/honorary')
   },
-  loaderDeps: ({ search: { showOutToSea } }) => {
-    const filters: HonoraryFilters = { showOutToSea }
+  loaderDeps: ({ search: { showInactiveMembers } }) => {
+    const filters: HonoraryFilters = { showInactiveMembers }
     return { filters }
   },
   loader: ({ context, deps: { filters } }) => {
@@ -54,7 +54,7 @@ type DeleteTarget = {
 
 function HonoraryPage() {
   const navigate = useNavigate({ from: '/honorary' })
-  const { showOutToSea } = Route.useSearch()
+  const { showInactiveMembers } = Route.useSearch()
   const { filters } = Route.useLoaderDeps()
 
   const { data: members } = useSuspenseQuery(getHonoraryQueryOptions(filters))
@@ -89,30 +89,30 @@ function HonoraryPage() {
         <div className="flex flex-wrap items-end gap-4">
           <div className="flex items-center gap-2 pb-1">
             <Checkbox
-              id="show-out-to-sea"
-              checked={showOutToSea}
+              id="show-inactive-members"
+              checked={showInactiveMembers}
               onCheckedChange={(checked) =>
                 navigate({
                   search: (prev) => ({
                     ...prev,
-                    showOutToSea: checked === true,
+                    showInactiveMembers: checked === true,
                   }),
                   replace: true,
                   resetScroll: false,
                 })
               }
             />
-            <Label htmlFor="show-out-to-sea">Show Out to Sea</Label>
+            <Label htmlFor="show-inactive-members">Show inactive members</Label>
           </div>
 
-          {showOutToSea && (
+          {showInactiveMembers && (
             <Button
               variant="destructive"
               onClick={() =>
                 navigate({
                   search: (prev) => ({
                     ...prev,
-                    showOutToSea: false,
+                    showInactiveMembers: false,
                   }),
                   replace: true,
                   resetScroll: false,

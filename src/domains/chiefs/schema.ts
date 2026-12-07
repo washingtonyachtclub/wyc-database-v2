@@ -1,3 +1,4 @@
+import { isMembershipActive } from '@/db/membership-utils'
 import { z } from 'zod'
 import type { ChiefQueryRow } from './queries'
 import { num, str, fullName } from '@/db/mapper-utils'
@@ -23,7 +24,7 @@ export type ChiefTableRow = {
   wycNumber: number
   photoVersion: string
   memberName: string
-  outToSea: boolean
+  membershipActive: boolean
   chiefRoles: ChiefRole[]
 }
 
@@ -37,6 +38,6 @@ export function toChiefRow(row: ChiefQueryRow) {
     memberName: fullName(row.memberFirst, row.memberLast),
     positionId: num(row.positionId),
     positionName: str(row.positionName),
-    outToSea: num(row.outToSea) !== 0,
+    membershipActive: isMembershipActive(num(row.expireQtrIndex), row.currentQuarter),
   }
 }

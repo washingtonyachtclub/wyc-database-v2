@@ -32,7 +32,7 @@ export const getPrivilegesTable = createServerFn({ method: 'GET' })
         number,
         {
           memberName: string
-          outToSea: boolean
+          membershipActive: boolean
           roles: { officerIndex: number; positionId: number; positionName: string }[]
         }
       >()
@@ -49,7 +49,7 @@ export const getPrivilegesTable = createServerFn({ method: 'GET' })
         } else {
           grouped.set(row.wycNumber, {
             memberName: row.memberName,
-            outToSea: row.outToSea,
+            membershipActive: row.membershipActive,
             roles: [role],
           })
         }
@@ -57,10 +57,10 @@ export const getPrivilegesTable = createServerFn({ method: 'GET' })
 
       // Convert to PrivilegeTableRow[], sorted by name
       const result: PrivilegeTableRow[] = Array.from(grouped.entries())
-        .map(([wycNumber, { memberName, outToSea, roles }]) => ({
+        .map(([wycNumber, { memberName, membershipActive, roles }]) => ({
           wycNumber,
           memberName,
-          outToSea,
+          membershipActive,
           roles: roles.map((r) => ({
             officerIndex: r.officerIndex,
             name: r.positionName,

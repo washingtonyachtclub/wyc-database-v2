@@ -1,7 +1,8 @@
+import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Link } from '@tanstack/react-router'
 import { createColumnHelper } from '@tanstack/react-table'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, CircleHelp } from 'lucide-react'
 import type { PrivilegeTableRow } from '@/domains/privileges/schema'
 
 export type PrivilegeTableMeta = {
@@ -31,7 +32,17 @@ export const columns = [
   }),
   columnHelper.display({
     id: 'roles',
-    header: 'Roles',
+    header: () => (
+      <span className="flex items-center gap-1">
+        Roles
+        <Tooltip>
+          <TooltipTrigger aria-label="How to remove a privilege">
+            <CircleHelp className="h-3.5 w-3.5 text-muted-foreground" />
+          </TooltipTrigger>
+          <TooltipContent>Click on a privilege to remove it</TooltipContent>
+        </Tooltip>
+      </span>
+    ),
     cell: ({ row, table }) => {
       const roles = row.original.roles
       const memberName = row.original.memberName
@@ -43,12 +54,13 @@ export const columns = [
         <span>
           {roles.map((role, i) => (
             <span key={role.officerIndex}>
-              <span
-                className="cursor-pointer hover:text-destructive hover:underline"
+              <Button
+                variant="link"
+                className="h-auto p-0 font-normal text-inherit hover:text-destructive"
                 onClick={() => meta?.onDeleteClick(role.officerIndex, role.name, memberName)}
               >
                 {role.name}
-              </span>
+              </Button>
               {i < roles.length - 1 && ', '}
             </span>
           ))}
@@ -57,15 +69,15 @@ export const columns = [
     },
     enableSorting: false,
   }),
-  columnHelper.accessor('outToSea', {
+  columnHelper.accessor('membershipActive', {
     header: '',
     cell: (info) =>
-      info.getValue() ? (
+      !info.getValue() ? (
         <Tooltip>
-          <TooltipTrigger asChild>
-            <AlertTriangle className="h-4 w-4 text-amber-500" />
+          <TooltipTrigger aria-label="Inactive membership">
+            <AlertTriangle className="h-4 w-4 text-muted-foreground" />
           </TooltipTrigger>
-          <TooltipContent>This user is out to sea</TooltipContent>
+          <TooltipContent>Inactive membership</TooltipContent>
         </Tooltip>
       ) : null,
     enableSorting: false,

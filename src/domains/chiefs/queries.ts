@@ -1,6 +1,6 @@
 import { and, eq } from 'drizzle-orm'
 import db from '@/db/index'
-import { memberPhoto, officers, positions, posType, wycDatabase } from '@/db/schema'
+import { lessonQuarter, memberPhoto, officers, positions, posType, wycDatabase } from '@/db/schema'
 
 export const chiefSelectFields = {
   index: officers.index,
@@ -10,7 +10,8 @@ export const chiefSelectFields = {
   memberLast: wycDatabase.last,
   positionId: positions.index,
   positionName: positions.name,
-  outToSea: wycDatabase.outToSea,
+  expireQtrIndex: wycDatabase.expireQtrIndex,
+  currentQuarter: lessonQuarter.quarter,
   active: officers.active,
 }
 
@@ -20,6 +21,7 @@ export function baseChiefsQuery() {
   return db
     .select(chiefSelectFields)
     .from(officers)
+    .innerJoin(lessonQuarter, eq(lessonQuarter.index, 1))
     .leftJoin(memberPhoto, eq(memberPhoto.wycNumber, officers.member))
     .leftJoin(wycDatabase, eq(officers.member, wycDatabase.wycNumber))
     .leftJoin(positions, eq(officers.position, positions.index))
