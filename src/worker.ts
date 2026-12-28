@@ -7,6 +7,12 @@ const joinPolicy =
 export default {
   async fetch(request: Request) {
     const { pathname } = new URL(request.url)
+    if (
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      (pathname === '/meet-the-team' || pathname === '/meet-the-team/')
+    ) {
+      return Response.redirect('https://washingtonyachtclub.org/about-us/meet-the-team/', 308)
+    }
     if (pathname === '/guides/fj' || pathname === '/guides/knots') {
       return Response.redirect('https://washingtonyachtclub.org' + pathname, 308)
     }

@@ -41,7 +41,6 @@ const PUBLIC_PATHS = new Set([
   '/join',
   '/lesson-list',
   '/login',
-  '/meet-the-team',
 ])
 
 function isPublicPath(pathname: string): boolean {
@@ -110,8 +109,7 @@ function NotFound() {
 function RootDocument({ children }: { children: React.ReactNode }) {
   const location = useLocation()
   const { sailLockerMode } = Route.useRouteContext()
-  const isEmbeddedPage =
-    location.pathname === '/lesson-list' || location.pathname === '/meet-the-team'
+  const isEmbeddedPage = location.pathname === '/lesson-list'
   const isCheckoutPage =
     location.pathname === '/checkout' || location.pathname.startsWith('/checkout/')
   const isSailLockerCheckout = isCheckoutPage && sailLockerMode

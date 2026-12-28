@@ -29,7 +29,6 @@ import { Route as LessonTypesRouteImport } from './routes/lesson-types'
 import { Route as LessonsRouteImport } from './routes/lessons'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MaintenanceTrackerRouteImport } from './routes/maintenance-tracker'
-import { Route as MeetTheTeamRouteImport } from './routes/meet-the-team'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as MembershipApprovalsRouteImport } from './routes/membership-approvals'
 import { Route as MembershipStatsRouteImport } from './routes/membership-stats'
@@ -159,11 +158,6 @@ const LoginRoute = LoginRouteImport.update({
 const MaintenanceTrackerRoute = MaintenanceTrackerRouteImport.update({
   id: '/maintenance-tracker',
   path: '/maintenance-tracker',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MeetTheTeamRoute = MeetTheTeamRouteImport.update({
-  id: '/meet-the-team',
-  path: '/meet-the-team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembersRoute = MembersRouteImport.update({
@@ -338,7 +332,6 @@ export interface FileRoutesByFullPath {
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
   '/maintenance-tracker': typeof MaintenanceTrackerRoute
-  '/meet-the-team': typeof MeetTheTeamRoute
   '/members': typeof MembersRoute
   '/membership-approvals': typeof MembershipApprovalsRoute
   '/membership-stats': typeof MembershipStatsRoute
@@ -391,7 +384,6 @@ export interface FileRoutesByTo {
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
   '/maintenance-tracker': typeof MaintenanceTrackerRoute
-  '/meet-the-team': typeof MeetTheTeamRoute
   '/members': typeof MembersRoute
   '/membership-approvals': typeof MembershipApprovalsRoute
   '/membership-stats': typeof MembershipStatsRoute
@@ -445,7 +437,6 @@ export interface FileRoutesById {
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
   '/maintenance-tracker': typeof MaintenanceTrackerRoute
-  '/meet-the-team': typeof MeetTheTeamRoute
   '/members': typeof MembersRoute
   '/membership-approvals': typeof MembershipApprovalsRoute
   '/membership-stats': typeof MembershipStatsRoute
@@ -500,7 +491,6 @@ export interface FileRouteTypes {
     | '/lessons'
     | '/login'
     | '/maintenance-tracker'
-    | '/meet-the-team'
     | '/members'
     | '/membership-approvals'
     | '/membership-stats'
@@ -553,7 +543,6 @@ export interface FileRouteTypes {
     | '/lessons'
     | '/login'
     | '/maintenance-tracker'
-    | '/meet-the-team'
     | '/members'
     | '/membership-approvals'
     | '/membership-stats'
@@ -606,7 +595,6 @@ export interface FileRouteTypes {
     | '/lessons'
     | '/login'
     | '/maintenance-tracker'
-    | '/meet-the-team'
     | '/members'
     | '/membership-approvals'
     | '/membership-stats'
@@ -660,7 +648,6 @@ export interface RootRouteChildren {
   LessonsRoute: typeof LessonsRoute
   LoginRoute: typeof LoginRoute
   MaintenanceTrackerRoute: typeof MaintenanceTrackerRoute
-  MeetTheTeamRoute: typeof MeetTheTeamRoute
   MembersRoute: typeof MembersRoute
   MembershipApprovalsRoute: typeof MembershipApprovalsRoute
   MembershipStatsRoute: typeof MembershipStatsRoute
@@ -832,13 +819,6 @@ declare module '@tanstack/react-router' {
       path: '/maintenance-tracker'
       fullPath: '/maintenance-tracker'
       preLoaderRoute: typeof MaintenanceTrackerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/meet-the-team': {
-      id: '/meet-the-team'
-      path: '/meet-the-team'
-      fullPath: '/meet-the-team'
-      preLoaderRoute: typeof MeetTheTeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/members': {
@@ -1087,7 +1067,6 @@ const rootRouteChildren: RootRouteChildren = {
   LessonsRoute: LessonsRoute,
   LoginRoute: LoginRoute,
   MaintenanceTrackerRoute: MaintenanceTrackerRoute,
-  MeetTheTeamRoute: MeetTheTeamRoute,
   MembersRoute: MembersRoute,
   MembershipApprovalsRoute: MembershipApprovalsRoute,
   MembershipStatsRoute: MembershipStatsRoute,
